@@ -1,6 +1,13 @@
 <?php
     require 'header.php';
-    require 'oeuvres.php';
+    require 'bdd.php';
+
+    $db = connexion();
+
+    $requete=$db->query('SELECT * FROM oeuvres ORDER BY id DESC');
+    $oeuvres=$requete->fetchAll();
+   
+
 ?>
 <div id="liste-oeuvres">
     <?php foreach($oeuvres as $oeuvre): ?>
